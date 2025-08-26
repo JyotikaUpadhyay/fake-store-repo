@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    h1{
+        text-align: center;
+    }
+</style>
+<body>
+    <h1>Fake E-Store</h1>
+    <div id="products">
+
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+<script>
+    let storeData = [];
+    const products = document.getElementById("products");
+    function getData(){
+       /* fetch("https://fakestoreapi.com/products")
+        .then((response)=>{
+            return response.json();
+        }).then((data)=>{
+            console.log(data);
+            storeData = data;
+            setData(data);
+        }).catch((err)=>{
+            console.log(err);
+        })*/
+
+        axios.get("https://fakestoreapi.com/products")
+        .then((data)=>{
+            console.log(data)
+            setData(data.data);
+        })
+    }
+
+    function setData(data){
+        data.forEach((ele)=>{
+            const productCard = document.createElement("div");
+            productCard.innerHTML = `
+            <img src=${ele.image}>
+            <br>
+            <h3>${ele.title}</h3>
+            `
+            products.append(productCard);
+        })
+    }
+
+    getData();
+</script>
+</html>
